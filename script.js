@@ -15,10 +15,11 @@ function addTask() {
   totalTasks++;
 
   const li = document.createElement("li");
-  li.innerHTML = `
-    <span>${text}</span>
-    <button>Done</button>
-  `;
+  const label = document.createElement("span");
+  label.textContent = text;
+  const button = document.createElement("button");
+  button.textContent = "Done";
+  li.append(label, button);
 
   li.querySelector("button").onclick = () => completeTask(li, text);
 
@@ -33,7 +34,9 @@ function completeTask(taskElement, text) {
   taskElement.remove();
 
   const li = document.createElement("li");
-  li.innerHTML = `<span>${text}</span>`;
+  const label = document.createElement("span");
+  label.textContent = text;
+  li.appendChild(label);
   document.getElementById("completedList").appendChild(li);
 
   updateProgress();
